@@ -1,0 +1,248 @@
+/* ---------------------------------------------------------------------------
+   Design tokens
+
+   Concept: the ledger book. Deep green cloth covers at the front (hero) and
+   back (contact), ruled white pages in between, and one sheet of green
+   columnar ledger paper lying on the desk (the RMD story). The blue and red
+   from the design document are used as pen inks.
+
+   Type: Atkinson Hyperlegible Next, designed for low-vision readers, with
+   clearly distinguishable figures. Body text is set large (19px) for an
+   audience that is largely at or near retirement.
+--------------------------------------------------------------------------- */
+:root {
+  --font: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next",
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --paper: #ffffff;
+  --ink: #1b2733;
+  --ink-muted: #55606c;
+  --ledger: #1e5a40;
+  --ledger-dark: #154230;
+  --ledger-pad: #f1f7ec;
+  --ledger-rule: #c6ddbb;
+  --ledger-rule-strong: #8fbf86;
+  --pen-blue: #1d4f9e;
+  --pen-red: #c1121f;
+  --rule: #d9dee3;
+
+  /* Covers and page bands */
+  --cover: #143a2b;
+  --cover-deep: #0f2e22;
+  --cover-ink: #eef5ef;
+  --cover-muted: #b7cdbf;
+  --cover-accent: #a6d69c;
+  --cover-rule: rgb(255 255 255 / 14%);
+  --band-blue: #eef3fa;
+  --band-desk: #eceeea;
+
+  /* Verbatim from the design document */
+  --disclaimer-bg: #e7e6e6;
+  --disclaimer-border: #70ad47;
+
+  /* Type scale (px): 15 · 17 · 19 · 23 · 28/36 · 44–72 */
+  --step--1: 0.9375rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.4375rem;
+  --step-3: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);
+  --step-4: clamp(2.75rem, 1.6rem + 4.6vw, 4.5rem);
+
+  --measure: 68ch;
+  --container: 1140px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --header-h: 72px;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--step-1);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  font-weight: 750;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--step-3);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--step-2);
+}
+
+a {
+  color: var(--ledger);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ledger-dark);
+  text-decoration-thickness: 2.5px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pen-blue);
+  outline-offset: 3px;
+}
+
+strong {
+  font-weight: 750;
+}
+
+/* ---------------------------------------------------------------------------
+   Layout helpers
+--------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Default vertical rhythm for page sections */
+.section {
+  padding-block: clamp(48px, 6.5vw, 88px);
+}
+
+/* Deep green bookcloth: a faint woven texture over the cover color */
+.cover {
+  background-color: var(--cover);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 2.5%) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 6%) 0 1px, transparent 1px 3px);
+  color: var(--cover-ink);
+}
+
+/* Ledger layout: a narrow heading column beside a wide content column */
+.ledger-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+
+.ledger-grid__head {
+  position: sticky;
+  top: calc(var(--header-h) + 32px);
+}
+
+/* Headings in the narrow column are set a size smaller */
+.ledger-grid__head h2 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  line-height: 1.2;
+}
+
+@media (max-width: 880px) {
+  .ledger-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-grid__head {
+    position: static;
+  }
+}
+
+
+/* ---------------------------------------------------------------------------
+   Button (used for the one primary action: emailing Viviane)
+--------------------------------------------------------------------------- */
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background: var(--ledger);
+  color: var(--paper);
+  font-weight: 700;
+  font-size: var(--step-0);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--ledger-dark);
+  color: var(--paper);
+}
+
+/* On the green covers */
+.button--light {
+  background: var(--paper);
+  color: var(--cover);
+}
+
+.button--light:hover {
+  background: var(--cover-accent);
+  color: var(--cover-deep);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ledger);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: var(--paper);
+}
+
+/* Focus ring that stays visible on the dark green covers */
+.cover :focus-visible {
+  outline-color: var(--cover-accent);
+}

@@ -1,0 +1,78 @@
+.quick {
+  margin-top: 16px;
+  font-size: var(--step-2);
+  line-height: 1.4;
+}
+
+/* A fee schedule: heavy rule on top, light rules between, heavy at the foot */
+.schedule {
+  border-top: 2px solid var(--ledger);
+  border-bottom: 2px solid var(--ledger);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9.5rem;
+  gap: 16px clamp(20px, 3vw, 40px);
+  padding-block: clamp(22px, 3vw, 32px);
+}
+
+.row + .row {
+  border-top: 1px solid var(--ledger-rule);
+}
+
+.detail {
+  display: grid;
+  gap: 12px;
+}
+
+.example {
+  color: var(--ink-muted);
+}
+
+.worksheet {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 16px 18px 16px calc(18px + 1.25em);
+  background: var(--ledger-pad);
+  border-left: 3px solid var(--ledger);
+}
+
+.worksheet li::marker {
+  color: var(--ledger);
+}
+
+.price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--step-3);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ledger);
+  text-align: right;
+}
+
+.price span {
+  margin-top: 4px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.price .before {
+  order: -1;
+  margin: 0 0 4px;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .price {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
