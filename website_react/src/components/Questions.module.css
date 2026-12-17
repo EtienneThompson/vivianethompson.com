@@ -1,0 +1,32 @@
+/* Ruled like a ledger page: a line under every entry, a margin for numbers */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ledger);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid var(--ledger-rule);
+}
+
+.number {
+  align-self: stretch;
+  margin-right: 18px;
+  padding-right: 14px;
+  border-right: 1px solid var(--ledger-rule-strong);
+  text-align: right;
+  font-size: var(--step-0);
+  font-weight: 750;
+  color: var(--ledger);
+}
+
+/* When a story links to "question #6", mark that line on the page */
+.item:target {
+  background: var(--ledger-pad);
+  box-shadow: inset 4px 0 0 var(--ledger);
+}

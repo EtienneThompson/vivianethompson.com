@@ -1,0 +1,78 @@
+.hero {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+
+.title {
+  max-width: 10em;
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+}
+
+.tagline {
+  margin-top: 0.7em;
+  font-size: var(--step-2);
+  font-weight: 650;
+  color: var(--cover-accent);
+}
+
+/* The disclaimer slips, then the answer to them */
+.seen {
+  color: var(--cover-muted);
+}
+
+.disclaimers {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Gray slips with green outlines, as in the design document */
+.disclaimers li {
+  padding: 12px 16px;
+  background: var(--disclaimer-bg);
+  border: 1.5px solid var(--disclaimer-border);
+  border-radius: 2px;
+  font-size: var(--step--1);
+  font-weight: 650;
+  line-height: 1.4;
+  color: #2b2b2b;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 55%);
+}
+
+.disclaimers li:first-child {
+  rotate: -0.6deg;
+}
+
+.disclaimers li:last-child {
+  rotate: 0.4deg;
+}
+
+.rightPlace {
+  margin-top: clamp(24px, 3.5vw, 36px);
+  padding-left: clamp(18px, 2.5vw, 26px);
+  border-left: 4px solid var(--cover-accent);
+  font-size: var(--step-3);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+@media (max-width: 880px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

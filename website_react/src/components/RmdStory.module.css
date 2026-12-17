@@ -1,0 +1,190 @@
+/* ---------------------------------------------------------------------------
+   The ledger sheet: pale green columnar paper lying on the desk, with a
+   second sheet of the pad peeking out beneath it.
+--------------------------------------------------------------------------- */
+.section {
+  background: var(--band-desk);
+}
+
+/* "Why do the math?" leads straight into the sheet below */
+.why {
+  max-width: var(--measure);
+  margin-bottom: clamp(28px, 4vw, 40px);
+  font-size: var(--step-2);
+  line-height: 1.45;
+}
+
+.why strong {
+  color: var(--pen-red);
+}
+
+.sheet {
+  --amount-col: clamp(8.5rem, 22vw, 12rem);
+
+  position: relative;
+  padding: clamp(24px, 4.5vw, 52px) 0 0 clamp(24px, 4.5vw, 52px);
+  margin-right: 10px;
+  background: var(--ledger-pad);
+  border-top: 6px double var(--ledger);
+  box-shadow:
+    /* the next sheet of the pad */
+    8px 10px 0 -1px var(--ledger-pad),
+    8px 10px 0 0 var(--ledger-rule-strong),
+    /* resting on the desk */
+    0 1px 2px rgb(20 58 43 / 10%),
+    0 24px 48px -24px rgb(20 58 43 / 40%);
+}
+
+.title {
+  padding-right: clamp(24px, 4.5vw, 52px);
+  color: var(--pen-red);
+}
+
+.facts {
+  display: grid;
+  gap: 6px;
+  max-width: var(--measure);
+  margin-top: 20px;
+  padding-right: clamp(24px, 4.5vw, 52px);
+  padding-left: 1.25em;
+}
+
+.facts li::marker {
+  color: var(--pen-red);
+}
+
+/* ---------------------------------------------------------------------------
+   Line items
+--------------------------------------------------------------------------- */
+.lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--amount-col);
+  margin: clamp(24px, 4vw, 40px) 0 0;
+}
+
+.lines dt,
+.lines dd {
+  margin: 0;
+  padding-block: 14px;
+  border-top: 1px solid var(--ledger-rule);
+}
+
+.lines dt {
+  padding-right: 24px;
+}
+
+.lines dt:last-of-type,
+.lines dd:last-of-type {
+  padding-bottom: clamp(20px, 3vw, 32px);
+}
+
+.lines dd {
+  /* The amount column, ruled off from the descriptions */
+  border-left: 1px solid var(--ledger-rule-strong);
+  padding-inline: 16px clamp(20px, 3vw, 32px);
+  text-align: right;
+  font-size: var(--step-2);
+  font-weight: 750;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.correction {
+  color: var(--pen-red);
+}
+
+dt.correction {
+  font-weight: 700;
+}
+
+.note {
+  display: block;
+  font-weight: 400;
+}
+
+.total {
+  color: var(--pen-red);
+  font-weight: 750;
+}
+
+.lines dd.total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+/* Accountant's convention: a total is double-underlined */
+.doubleRule {
+  padding-bottom: 2px;
+  border-bottom: 4px double var(--pen-red);
+}
+
+.qualifier {
+  font-size: var(--step--1);
+  font-weight: 650;
+}
+
+/* ---------------------------------------------------------------------------
+   The red-pen correction through Vanguard's figure
+--------------------------------------------------------------------------- */
+.struck {
+  position: relative;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.struck::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 52%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--pen-red);
+  transform: rotate(-4deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 650ms cubic-bezier(0.65, 0, 0.35, 1) 250ms;
+}
+
+.corrected .struck::after {
+  transform: rotate(-4deg) scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .struck::after {
+    transform: rotate(-4deg) scaleX(1);
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sheet {
+    padding-right: clamp(24px, 4.5vw, 52px);
+  }
+
+  /* Too narrow for two columns: each line item becomes label, then amount */
+  .lines {
+    grid-template-columns: 1fr;
+  }
+
+  .lines dt {
+    padding-right: 0;
+  }
+
+  .lines dd {
+    padding: 0 0 14px;
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .lines dt:last-of-type {
+    padding-bottom: 6px;
+  }
+
+  .title,
+  .facts {
+    padding-right: 0;
+  }
+}

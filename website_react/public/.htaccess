@@ -1,0 +1,8 @@
+# The site is a single page. Send any old or unknown URL (e.g. links to the
+# previous site's /about or /services/... pages) to the home page.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ / [R=301,L]
+</IfModule>
