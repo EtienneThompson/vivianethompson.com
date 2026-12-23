@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RMD Calculator — Viviane Thompson</title>
+    <meta
+      name="description"
+      content="Estimate this year's required minimum distribution from a traditional IRA, 401(k), Roth or inherited IRA."
+    />
+    <meta name="theme-color" content="#0e3b2c" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vivianethompson.com/rmd-calculator/" />
+    <meta property="og:title" content="RMD Calculator — Viviane Thompson" />
+    <meta
+      property="og:description"
+      content="The least you must withdraw this year from a traditional IRA, 401(k) or similar account."
+    />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- The site header and footer are rendered here by React (see src/rmd/main.tsx) -->
+    <div id="site-header" class="rmd-contents"></div>
+
+    <main id="main">
+      <div class="rmd-head">
+        <div class="container">
+          <a class="rmd-back" id="rmd-back" href="/">All questions</a>
+          <h1>RMD calculator</h1>
+          <p id="intro">The least you must withdraw this year from a traditional IRA, 401(k) or similar account.</p>
+        </div>
+      </div>
+
+      <!-- Calculator markup as delivered; its element ids are used by src/rmd/calculator.js -->
+      <div class="container rmd">
+<div class="inputs">
+<div style="display:flex;flex-wrap:wrap;gap:18px 48px">
+<fieldset><legend>Is the IRA a Roth?</legend><label><input type="radio" name="roth" value="yes"> Yes</label><label><input type="radio" name="roth" value="no"> No</label></fieldset>
+<fieldset id="inhq"><legend>Is the IRA inherited?</legend><label><input type="radio" name="inherited" value="yes"> Yes</label><label><input type="radio" name="inherited" value="no"> No</label></fieldset>
+</div>
+<div id="idq" class="inputs" style="margin:0" hidden>
+<label>Enter the date of the inheritance (when the original owner died)<input id="idate" type="date" style="display:block;margin-top:6px;padding:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px"></label>
+<fieldset><legend>What was your relationship to the original owner?</legend><label style="display:block"><input type="radio" name="rel" value="spouse"> Spouse</label><label style="display:block"><input type="radio" name="rel" value="other"> Adult</label><label style="display:block"><input type="radio" name="rel" value="more"> Other</label></fieldset>
+<fieldset id="relsub" hidden style="margin-left:24px"><legend>Which of these describes you?</legend><label style="display:block"><input type="radio" name="sub" value="minor"> Their child, under 21 when they died</label><label style="display:block"><input type="radio" name="sub" value="other"> Grandchild</label><label style="display:block"><input type="radio" name="sub" value="ill"> Disabled or chronically ill person</label><label style="display:block"><input type="radio" name="sub" value="close"> Not more than 10 years younger than the owner</label><label style="display:block"><input type="radio" name="sub" value="other"> Another person</label><label style="display:block"><input type="radio" name="sub" value="entity"> Estate, charity or trust</label></fieldset>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;align-items:end">
+<label>How old will you be on your birthday this year? <span id="iav"></span><input id="ia" type="range" min="0" max="120" value="50"></label>
+<label>How old was the owner on their birthday in the year they died? <span id="iov"></span><input id="io" type="range" min="18" max="120" value="75"></label>
+</div>
+<fieldset id="startq"><legend>Had the owner started taking required withdrawals? (Answer No for a Roth IRA.)</legend><label><input type="radio" name="started" value="yes"> Yes</label><label><input type="radio" name="started" value="no"> No</label></fieldset>
+<label>How many inherited IRAs do you have?<input id="inira" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" style="display:block;width:6em;margin-top:6px;padding:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px"></label>
+<p id="iniramsg" hidden style="font-size:.82rem">Enter each balance below. These must all be inherited from the same original owner and be the same type (traditional or Roth). You can take their total RMD from any one or more of them. Figure accounts from another owner separately.</p>
+<div id="iiras" class="inputs" style="margin:0" hidden></div>
+<label id="iballab">Balance on Dec 31 of last year: <span id="ibv"></span><input id="ib" type="range" min="0" max="3000000" step="5000" value="500000"></label>
+</div>
+<div id="own" class="inputs" style="margin:0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;align-items:start">
+<fieldset><legend>Are you married?</legend><label><input type="radio" name="married" value="yes"> Yes</label><label><input type="radio" name="married" value="no"> No</label></fieldset>
+<fieldset id="gapq" hidden><legend>Is your spouse younger than you by more than 10 years?</legend><label><input type="radio" name="gap" value="yes"> Yes</label><label><input type="radio" name="gap" value="no"> No</label></fieldset>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;align-items:end">
+<label>How old will you be on your birthday this year? <span id="agev"></span><input id="age" type="range" min="50" max="120" step="1" value="75"></label>
+<label id="saq" hidden>How old will your spouse be on their birthday this year? <span id="sav"></span><input id="sa" type="range" min="0" max="120" step="1" value="65"></label>
+</div>
+<p id="gapmsg" hidden>These two ages are not more than 10 years apart, so the standard table applies.</p>
+<fieldset id="spouseq" hidden><legend>Is your spouse your only beneficiary?</legend><label><input type="radio" name="spouse" value="yes"> Yes</label><label><input type="radio" name="spouse" value="no"> No</label></fieldset>
+<label>How many IRAs and SEP IRAs do you have?<input id="nira" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" style="display:block;width:6em;margin-top:6px;padding:8px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px"></label>
+<p id="niramsg" hidden style="font-size:.82rem">Enter each balance below. You can take the total RMD from any one or more of your IRAs and SEP IRAs. A 401(k) must be figured and withdrawn separately. If your spouse is the sole beneficiary of only some accounts, figure those separately.</p>
+<div id="iras" class="inputs" style="margin:0" hidden></div>
+<label id="ballab"><span id="balq">Balance on Dec 31 of the year before:</span> <span id="balv"></span><input id="bal" type="range" min="0" max="3000000" step="5000" value="500000"></label>
+</div>
+</div>
+<div class="result" id="rothbox" hidden><span>Required minimum distribution (your own Roth IRA, not inherited)</span><output>$0</output></div>
+<div class="result" id="inh" hidden aria-live="polite"><span>Required minimum distribution (inherited IRA)</span><output id="iout"></output><p id="iwhy"></p><div id="isplit"></div><div id="schedq" hidden><fieldset><legend>Would you like to see a suggested schedule to empty the account by the 10th year?</legend><label><input type="radio" name="sched" value="yes"> Yes</label><label><input type="radio" name="sched" value="no"> No</label></fieldset><div id="sched"></div></div><p>An estimate using the IRS Single Life Expectancy table (Publication 590-B, Table I). It assumes you are the only beneficiary and inherited from the original owner. A spouse who treats the IRA as their own should answer No to the inherited question. Confirm with the account custodian or a tax advisor.</p></div>
+<div class="result" id="res" aria-live="polite">
+<span>Required minimum distribution</span>
+<output id="out"></output>
+<p id="why"></p>
+<div id="split"></div>
+<div id="perq"><fieldset><legend>Would you like to know how much it will be per month or per quarter?</legend><label><input type="radio" name="per" value="12"> Per month</label><label><input type="radio" name="per" value="4"> Per quarter</label></fieldset>
+<p id="pertext"></p></div>
+<div id="joint" hidden><fieldset><legend>Do you want to use a different table (Joint Life, Table II)?</legend><label><input type="radio" name="table" value="yes"> Yes</label><label><input type="radio" name="table" value="no"> No</label></fieldset>
+<p style="font-size:.82rem"><strong>What is the Joint Life table?</strong> It is the IRS Joint Life and Last Survivor Expectancy table (Publication 590-B, Table II). You can use it when your spouse is your only beneficiary and more than 10 years younger than you. It uses both of your ages, so it gives a larger divisor than the standard table. That means a smaller required withdrawal. You can always take more than the minimum.</p>
+<p id="jmsg"></p></div>
+<div id="two"><button id="twob" type="button" style="margin:10px 0;padding:10px 14px;font:inherit;color:var(--accent);background:var(--card);border:1px solid var(--accent);border-radius:6px;cursor:pointer">Click here if you want to know an estimate of the 2 RMDs</button>
+<p id="twot" hidden style="white-space:pre-line"></p></div>
+</div>
+
+<div id="notes">
+<div id="pen" style="margin-top:20px"><strong>If you miss this RMD</strong>
+<p id="pout" aria-live="polite"></p>
+<p style="font-size:.82rem">The penalty is an excise tax on the amount you missed, separate from regular income tax on the withdrawal. It can drop from 25% to 10% if you withdraw the missed amount within the correction window, generally two years. Report it on IRS Form 5329. It can drop to 0% if you attach an explanation to Form 5329 showing the miss was a reasonable error that you are fixing, and the IRS accepts it. <strong>Not recommended to do more than once!</strong></p>
+</div>
+<p><a href="table-ii.pdf" target="_blank" rel="noopener">Open Appendix B, Table II (PDF)</a>: Joint Life and Last Survivor Expectancy, from IRS Publication 590-B (2025).</p>
+
+<h2>Before you rely on this</h2>
+<p>It uses the IRS Uniform Lifetime Table (Publication 590-B).</p>
+<p>Inherited accounts follow different rules. Roth IRAs have no RMD for the original owner. If you are still working, your current employer’s plan may let you wait.</p>
+<p>Your first RMD can wait until April 1 of the following year, but you would then take two in that year. Later ones are due December 31. This is an estimate, not tax advice.</p>
+        </div>
+
+        <ul class="rmd-notes">
+          <li>Confirm the amount with your account custodian or a tax advisor before you withdraw.</li>
+        </ul>
+
+        <div class="rmd-cta">
+          <p>Want help with your RMDs and how much to withhold in taxes?</p>
+          <a class="button" id="rmd-email" href="/">Email me</a>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer" class="rmd-contents"></div>
+    <script type="module" src="/src/rmd/main.tsx"></script>
+  </body>
+</html>

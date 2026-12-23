@@ -30,3 +30,11 @@
   background: var(--ledger-pad);
   box-shadow: inset 4px 0 0 var(--ledger);
 }
+
+/* A button under a question that has a worked analysis to show */
+.action {
+  display: table;
+  margin-top: 10px;
+  padding: 9px 18px;
+  font-size: var(--step--1);
+}
