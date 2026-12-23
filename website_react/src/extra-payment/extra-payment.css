@@ -1,0 +1,422 @@
+/* ---------------------------------------------------------------------------
+   Extra mortgage payment analysis page. Uses the site tokens from
+   styles/global.css; everything here is prefixed xp- to stay out of the way
+   of the home page's classes.
+--------------------------------------------------------------------------- */
+:root {
+  /* Chart series: principal in ledger green, interest in red pen, years in blue pen */
+  --c-pri: var(--ledger);
+  --on-pri: #ffffff;
+  --c-ext: var(--ledger-rule-strong);
+  --on-ext: #10261d;
+  --c-int: var(--pen-red);
+  --on-int: #ffffff;
+  --c-yrs: var(--pen-blue);
+  --c-inv: var(--ledger);
+  --c-pre: var(--pen-blue);
+}
+
+/* The header and footer mount points must not wrap the sticky header */
+.xp-contents {
+  display: contents;
+}
+
+body {
+  overflow-x: clip;
+}
+
+/* Page heading, on white */
+.xp-head {
+  border-bottom: 2px solid var(--ledger);
+  padding-block: clamp(36px, 5.5vw, 72px) clamp(32px, 4.5vw, 56px);
+}
+
+.xp-head h1 {
+  max-width: 15em;
+  font-size: clamp(2.1rem, 1.3rem + 3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.xp-head p {
+  max-width: 34em;
+  margin-top: 0.6em;
+  font-size: var(--step-2);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ledger);
+}
+
+.xp-back {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.xp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.65fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+
+.xp-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 880px) {
+  .xp-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 881px) and (min-height: 860px) {
+  .xp-sheet {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+}
+
+/* Inputs, on a ledger worksheet */
+.xp-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-right: 10px;
+  padding: clamp(20px, 2.5vw, 28px);
+  background: var(--ledger-pad);
+  border-top: 6px double var(--ledger);
+  box-shadow:
+    8px 10px 0 -1px var(--ledger-pad),
+    8px 10px 0 0 var(--ledger-rule-strong),
+    0 1px 2px rgb(20 58 43 / 10%),
+    0 24px 48px -24px rgb(20 58 43 / 40%);
+}
+
+.xp-sheet h2 {
+  font-size: var(--step-1);
+  color: var(--ledger);
+}
+
+.xp-grp {
+  padding-top: 16px;
+  border-top: 1px solid var(--ledger-rule);
+}
+
+.xp-fld label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--step--1);
+  font-weight: 700;
+}
+
+.xp-fld label small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.xp-box {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 12px;
+  background: var(--paper);
+  border: 1.5px solid var(--ledger-rule-strong);
+  border-radius: 6px;
+}
+
+.xp-box:focus-within {
+  border-color: var(--ledger);
+  box-shadow: 0 0 0 3px rgb(30 90 64 / 22%);
+}
+
+.xp-box span {
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.xp-box input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0 6px;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--ink);
+  font: 700 1.125rem var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-fld input[type="range"] {
+  width: 100%;
+  height: 24px;
+  margin: 10px 0 0;
+  accent-color: var(--ledger);
+}
+
+.xp-pay {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ledger);
+}
+
+.xp-pay small {
+  flex-basis: 100%;
+  margin-top: -4px;
+  text-align: right;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.xp-pay span {
+  font-weight: 700;
+}
+
+.xp-pay b {
+  font-size: var(--step-3);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--ledger);
+}
+
+.xp-sheet button,
+.xp-seg button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font: 700 var(--step--1) / 1.2 var(--font);
+  cursor: pointer;
+}
+
+#reset {
+  background: transparent;
+  color: var(--ledger);
+  border: 1.5px solid var(--ledger);
+}
+
+#reset:hover {
+  background: var(--ledger);
+  color: var(--paper);
+}
+
+/* Results */
+.xp-block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.xp-block + .xp-block {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: clamp(28px, 4vw, 40px);
+  border-top: 2px solid var(--ledger);
+}
+
+.xp-block h2 {
+  min-height: 2.3em;
+}
+
+.xp-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.xp-seg button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ledger-rule-strong);
+}
+
+.xp-seg button:hover {
+  border-color: var(--ledger);
+}
+
+.xp-seg button[aria-pressed="true"] {
+  background: var(--ledger);
+  border-color: var(--ledger);
+  color: var(--paper);
+}
+
+.xp-sub {
+  max-width: 62ch;
+  margin-top: -6px;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.xp-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  border-top: 2px solid var(--ledger);
+}
+
+.xp-kpi {
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--ledger-rule);
+}
+
+.xp-kpi small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--ink-muted);
+}
+
+.xp-kpi b {
+  display: block;
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.xp-kpi i {
+  font-size: 0.875rem;
+  font-style: normal;
+  color: var(--ink-muted);
+}
+
+.xp-kpi i.up {
+  font-weight: 700;
+  color: var(--ledger);
+}
+
+.xp-chart {
+  position: relative;
+}
+
+.xp-chart svg {
+  display: block;
+  width: 100%;
+  height: 340px;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+#bal {
+  height: 380px;
+}
+
+.xp-chart text {
+  font: 13px var(--font);
+  fill: var(--ink-muted);
+}
+
+.xp-chart text.ax {
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.xp-tip {
+  position: absolute;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--cover);
+  color: var(--cover-ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 55%);
+}
+
+.xp-cap {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.xp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.xp-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.xp-legend .c-pri { --c: var(--c-pri); }
+.xp-legend .c-ext { --c: var(--c-ext); }
+.xp-legend .c-int { --c: var(--c-int); }
+.xp-legend .c-inv { --c: var(--c-inv); }
+.xp-legend .c-pre { --c: var(--c-pre); }
+
+.xp-legend .c-inv::before,
+.xp-legend .c-pre::before {
+  height: 4px;
+  vertical-align: 3px;
+}
+
+.xp-legend .c-yrs::before {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--c-yrs);
+}
+
+/* Assumptions, in the design document's disclaimer boxes */
+.xp-notes {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: 0;
+  list-style: none;
+}
+
+.xp-notes li {
+  padding: 12px 16px;
+  background: var(--disclaimer-bg);
+  border: 1.5px solid var(--disclaimer-border);
+  border-radius: 2px;
+  color: #2b2b2b;
+  font-size: var(--step--1);
+  font-weight: 650;
+  line-height: 1.4;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 55%);
+}
+
+.xp-notes li:first-child { rotate: -0.4deg; }
+.xp-notes li:last-child { rotate: 0.3deg; }
+
+.xp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 20px;
+  border-top: 2px solid var(--ledger);
+}
+
+.xp-cta p {
+  font-size: var(--step-2);
+  font-weight: 750;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp-tip {
+    transition: none;
+  }
+}

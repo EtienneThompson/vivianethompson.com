@@ -20,26 +20,44 @@ export const disclaimers = [
   "Consult a qualified tax professional or financial advisor for guidance specific to your situation.",
 ];
 
+/** Where the extra mortgage payment analysis page is served. */
+export const EXTRA_PAYMENT_PATH = "/extra-mortgage-payment/";
+/** Where the RMD calculator page is served. */
+export const RMD_PATH = "/rmd-calculator/";
+
+export type Question = {
+  text: ReactNode;
+  /** Optional button shown under the question, e.g. a link to a worked analysis. */
+  action?: { label: string; href: string };
+};
+
 /**
  * The questions, in order. Numbering matters: the first true story refers to
- * "question #6".
+ * "question #6", so add new questions after it.
  */
-export const questions: ReactNode[] = [
-  <>How much are my RMDs and <strong>what amount in taxes should I withhold</strong>?</>,
-  <>I want to do <strong>Roth conversions</strong>. What’s the best strategy to save in taxes?</>,
-  <>How will I <strong>pay the taxes on my Roth conversions</strong>?</>,
-  <>How will Roth conversions affect my <strong>Medicare premiums</strong>?</>,
-  <>I want to plan for my retirement. How much do I <strong>need to save</strong>?</>,
-  <>Is it possible to pay <strong>no taxes in retirement</strong>? Yes! How do I do that?</>,
-  <>What order should I fund my retirement?</>,
-  <>How do I position my financial situation so that my <strong>heirs pay the least amount of taxes</strong>?</>,
-  <>Should I save in a regular <strong>IRA or Roth IRA</strong>?</>,
-  <>Should I save in a regular <strong>401(k) or Roth 401(k)</strong>?</>,
-  <>I want to <strong>buy a house</strong>. How do I do that?</>,
-  <>I need to <strong>save money</strong>. How do I do that?</>,
-  <>I have <strong>credit card debt</strong> and want to pay it down. I have heard of various methods. Which method is best for me?</>,
-  <>How much can I <strong>spend in my retirement</strong> to not run out?</>,
-  <>Any <strong>other question</strong> that has to do with money and/or taxes</>,
+export const questions: Question[] = [
+  {
+    text: <>How much are my RMDs and <strong>what amount in taxes should I withhold</strong>?</>,
+    action: { label: "Calculate my RMD", href: RMD_PATH },
+  },
+  { text: <>I want to do <strong>Roth conversions</strong>. What’s the best strategy to save in taxes?</> },
+  { text: <>How will I <strong>pay the taxes on my Roth conversions</strong>?</> },
+  { text: <>How will Roth conversions affect my <strong>Medicare premiums</strong>?</> },
+  { text: <>I want to plan for my retirement. How much do I <strong>need to save</strong>?</> },
+  { text: <>Is it possible to pay <strong>no taxes in retirement</strong>? Yes! How do I do that?</> },
+  { text: <>What order should I fund my retirement?</> },
+  { text: <>How do I position my financial situation so that my <strong>heirs pay the least amount of taxes</strong>?</> },
+  { text: <>Should I save in a regular <strong>IRA or Roth IRA</strong>?</> },
+  { text: <>Should I save in a regular <strong>401(k) or Roth 401(k)</strong>?</> },
+  { text: <>I want to <strong>buy a house</strong>. How do I do that?</> },
+  {
+    text: <>What are the pros and cons to make an <strong>extra payment on my mortgage</strong>?</>,
+    action: { label: "Try it with your numbers", href: EXTRA_PAYMENT_PATH },
+  },
+  { text: <>I need to <strong>save money</strong>. How do I do that?</> },
+  { text: <>I have <strong>credit card debt</strong> and want to pay it down. I have heard of various methods. Which method is best for me?</> },
+  { text: <>How much can I <strong>spend in my retirement</strong> to not run out?</> },
+  { text: <>Any <strong>other question</strong> that has to do with money and/or taxes</> },
 ];
 
 /** Anchor id for a question, so other copy can link to it. */

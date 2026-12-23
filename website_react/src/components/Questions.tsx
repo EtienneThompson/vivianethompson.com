@@ -12,14 +12,21 @@ export default function Questions() {
         </div>
         {/* Numbered because the stories refer back to questions by number */}
         <ol className={styles.list}>
-          {questions.map((q, i) => {
+          {questions.map(({ text, action }, i) => {
             const n = i + 1;
             return (
               <li key={n} id={questionId(n)} className={styles.item}>
                 <span className={styles.number} aria-hidden="true">
                   {n}
                 </span>
-                <span>{q}</span>
+                <div>
+                  <span>{text}</span>
+                  {action && (
+                    <a className={`button ${styles.action}`} href={action.href}>
+                      {action.label}
+                    </a>
+                  )}
+                </div>
               </li>
             );
           })}

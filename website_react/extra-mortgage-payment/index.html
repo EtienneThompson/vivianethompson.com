@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Extra Mortgage Payment Analysis — Viviane Thompson</title>
+    <meta
+      name="description"
+      content="See what an extra monthly mortgage payment saves in interest and time, and how it compares with investing the same money instead."
+    />
+    <meta name="theme-color" content="#0e3b2c" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vivianethompson.com/extra-mortgage-payment/" />
+    <meta property="og:title" content="Extra Mortgage Payment Analysis — Viviane Thompson" />
+    <meta
+      property="og:description"
+      content="What an extra monthly mortgage payment saves, and how it compares with investing the money instead."
+    />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <!-- The site header and footer are rendered here by React (see src/extra-payment/main.tsx) -->
+    <div id="site-header" class="xp-contents"></div>
+
+    <main id="main">
+      <div class="xp-head">
+        <div class="container">
+          <a class="xp-back" id="xp-back" href="/">All questions</a>
+          <h1>Effect of making an extra payment each month</h1>
+          <p>Five scenarios, from no extra payment up to your maximum, compared side by side and against investing the money instead.</p>
+        </div>
+      </div>
+
+      <div class="container xp-grid">
+        <form id="xp-form" class="xp-sheet" autocomplete="off">
+          <h2>Your mortgage</h2>
+          <div class="xp-fld">
+            <label for="amt">Amount of mortgage</label>
+            <div class="xp-box"><span>$</span><input id="amt" type="text" inputmode="decimal" value="380,000" /></div>
+            <input id="amtR" type="range" min="50000" max="1500000" step="5000" value="380000" aria-label="Amount of mortgage slider" />
+          </div>
+          <div class="xp-fld">
+            <label for="rate">Interest rate</label>
+            <div class="xp-box"><input id="rate" type="text" inputmode="decimal" value="6.50" /><span>%</span></div>
+            <input id="rateR" type="range" min="0" max="12" step="0.05" value="6.5" aria-label="Interest rate slider" />
+          </div>
+          <div class="xp-fld">
+            <label for="yrs">Years of mortgage</label>
+            <div class="xp-box"><input id="yrs" type="text" inputmode="numeric" value="30" /><span>years</span></div>
+            <input id="yrsR" type="range" min="5" max="50" step="1" value="30" aria-label="Years of mortgage slider" />
+          </div>
+          <div class="xp-fld">
+            <label for="max">Maximum extra payment per month</label>
+            <div class="xp-box"><span>$</span><input id="max" type="text" inputmode="decimal" value="500" /></div>
+            <input id="maxR" type="range" min="0" max="5000" step="25" value="500" aria-label="Maximum extra payment slider" />
+          </div>
+          <div class="xp-fld">
+            <label for="esc">Escrow per month <small>Property taxes and insurance. Adds to your monthly payment but not to the savings, since you pay it either way.</small></label>
+            <div class="xp-box"><span>$</span><input id="esc" type="text" inputmode="decimal" value="0" /></div>
+            <input id="escR" type="range" min="0" max="3000" step="25" value="0" aria-label="Escrow per month slider" />
+          </div>
+          <div class="xp-pay"><span>Total payment per month</span><b id="pmt">$2,902</b><small id="pmtNote">$2,402 mortgage + $500 extra</small></div>
+          <h2 class="xp-grp">Investing</h2>
+          <div class="xp-fld">
+            <label for="ret">Stock market return</label>
+            <div class="xp-box"><input id="ret" type="text" inputmode="decimal" value="8.0" /><span>% a year</span></div>
+            <input id="retR" type="range" min="0" max="15" step="0.1" value="8" aria-label="Stock market return slider" />
+          </div>
+          <div class="xp-fld">
+            <label for="hz">Look ahead <small>At least the length of the mortgage</small></label>
+            <div class="xp-box"><input id="hz" type="text" inputmode="numeric" value="40" /><span>years</span></div>
+            <input id="hzR" type="range" min="30" max="70" step="1" value="40" aria-label="Look ahead years slider" />
+          </div>
+          <button type="button" id="reset">Reset to example values</button>
+        </form>
+
+        <div>
+          <section class="xp-block" aria-labelledby="headline">
+            <div class="xp-seg" id="seg" role="group" aria-label="Choose a scenario"></div>
+            <h2 id="headline">Paying more each month saves you money.</h2>
+            <div class="xp-kpis" id="kpis"></div>
+            <div class="xp-legend"><span class="c-pri">Principal paid</span><span class="c-ext">Extra paid</span><span class="c-int">Interest paid</span><span class="c-yrs">Years saved (right axis)</span></div>
+            <div class="xp-chart"><svg id="bal" role="img" aria-label="Total cost of each scenario split into principal, extra payments and interest, with years saved on a second axis"></svg><div class="xp-tip" id="tip"></div></div>
+            <p class="xp-cap">Each column is a scenario's total cost, split into principal, extra payments and interest (left axis). Diamonds show the years each scenario saves (right axis). Click a column to select it.</p>
+          </section>
+
+          <section class="xp-block" aria-labelledby="invHead">
+            <h2 id="invHead">What if you invested the extra instead?</h2>
+            <p class="xp-sub" id="invSub"></p>
+            <div class="xp-seg" id="iseg" role="group" aria-label="Choose an extra payment option"></div>
+            <div class="xp-legend"><span class="c-inv">Invest the extra every month, pay the mortgage as normal</span><span class="c-pre">Pay the mortgage off early, then invest the full payment</span></div>
+            <div class="xp-chart"><svg id="inv" role="img" aria-label="Investment value over time for the selected extra payment option, investing versus paying off early"></svg><div class="xp-tip" id="tip2"></div></div>
+            <p class="xp-cap">Both paths spend the same each month for the full <span id="invYrs">40</span> years. On the green path, once the regular mortgage ends, its monthly payment is invested too.</p>
+          </section>
+
+          <ul class="xp-notes">
+            <li>Investment values assume a steady return, compounded monthly, before taxes and fees.</li>
+            <li>The final month counts a full payment, so totals can run slightly above the exact payoff amount. Dates start from today.</li>
+          </ul>
+
+          <div class="xp-cta">
+            <p>Want this worked out for your own mortgage and savings?</p>
+            <a class="button" id="xp-email" href="/">Email me</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer" class="xp-contents"></div>
+    <script type="module" src="/src/extra-payment/main.tsx"></script>
+  </body>
+</html>

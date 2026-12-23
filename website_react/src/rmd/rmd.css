@@ -1,0 +1,196 @@
+/* ---------------------------------------------------------------------------
+   RMD calculator page. The calculator markup came with its own variables
+   (--card, --line, --accent, --mute, --red) in inline styles; they are mapped
+   to the site tokens from styles/global.css here. Everything is prefixed
+   rmd- or scoped to .rmd to stay out of the way of the home page's classes.
+--------------------------------------------------------------------------- */
+.rmd {
+  --card: var(--paper);
+  --line: var(--rule);
+  --accent: var(--ledger);
+  --mute: var(--ink-muted);
+  --red: var(--pen-red);
+
+  padding-block: clamp(32px, 5vw, 64px);
+}
+
+/* Left-aligned under the page heading, at a comfortable reading width */
+.rmd > * {
+  max-width: 800px;
+}
+
+/* The header and footer mount points must not wrap the sticky header */
+.rmd-contents {
+  display: contents;
+}
+
+/* Page heading, on white (same look as the extra payment page) */
+.rmd-head {
+  border-bottom: 2px solid var(--ledger);
+  padding-block: clamp(36px, 5.5vw, 72px) clamp(32px, 4.5vw, 56px);
+}
+
+.rmd-head h1 {
+  font-size: clamp(2.1rem, 1.3rem + 3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.rmd-head p {
+  max-width: 34em;
+  margin-top: 0.6em;
+  font-size: var(--step-2);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ledger);
+}
+
+.rmd-back {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+/* Calculator, restyled from its original stylesheet */
+.rmd [hidden] {
+  display: none !important;
+}
+
+.rmd p {
+  margin: 6px 0;
+  color: var(--mute);
+}
+
+.rmd h2 {
+  margin: 32px 0 8px;
+  font-size: var(--step-2);
+}
+
+.rmd .inputs {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 28px;
+}
+
+.rmd .inputs .inputs {
+  margin: 0;
+}
+
+.rmd label {
+  display: block;
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+
+.rmd fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.rmd legend {
+  padding: 0;
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+
+.rmd fieldset label {
+  display: inline-block;
+  margin: 6px 24px 0 0;
+  font-weight: 400;
+  font-size: var(--step-0);
+}
+
+.rmd input[type="radio"],
+.rmd input[type="checkbox"] {
+  accent-color: var(--ledger);
+}
+
+.rmd input[type="range"] {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 4px 0 0;
+  accent-color: var(--ledger);
+}
+
+.rmd input:focus-visible {
+  outline: 2px solid var(--pen-blue);
+  outline-offset: 2px;
+}
+
+/* Result cards: a ledger worksheet with the amount in red pen */
+.rmd .result {
+  margin-top: 8px;
+  padding: clamp(18px, 2.5vw, 26px);
+  background: var(--ledger-pad);
+  border: 1px solid var(--ledger-rule);
+  border-left: 6px solid var(--ledger);
+  border-radius: 4px;
+}
+
+.rmd .result > span {
+  font-weight: 700;
+  color: var(--ledger);
+}
+
+.rmd output {
+  display: block;
+  margin: 2px 0 6px;
+  font-size: clamp(2.2rem, 1.4rem + 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--red);
+}
+
+.rmd .amt {
+  color: var(--red);
+}
+
+.rmd #notes {
+  margin-top: 8px;
+}
+
+/* Disclaimers and contact, matching the extra payment page */
+.rmd-notes {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding: 0;
+  list-style: none;
+}
+
+.rmd-notes li {
+  padding: 12px 16px;
+  background: var(--disclaimer-bg);
+  border: 1.5px solid var(--disclaimer-border);
+  border-radius: 2px;
+  color: #2b2b2b;
+  font-size: var(--step--1);
+  font-weight: 650;
+  line-height: 1.4;
+  box-shadow: 0 10px 24px -14px rgb(0 0 0 / 55%);
+}
+
+.rmd-notes li:first-child { rotate: -0.4deg; }
+.rmd-notes li:last-child { rotate: 0.3deg; }
+
+.rmd-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 20px;
+  border-top: 2px solid var(--ledger);
+}
+
+.rmd-cta p {
+  font-size: var(--step-2);
+  font-weight: 750;
+  color: var(--ink);
+}
